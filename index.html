@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benson Loi · 化学工程作品集</title>
+  <!-- Tailwind + 字体 + 图标库 -->
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif']
+          },
+          colors: {
+            chemDark: '#05090e',
+            chemCard: '#0f1724',
+            brandGreen: '#00E676',
+            brandCyan: '#00E5FF',
+            brandGold: '#FFD700',
+            brandSilver: '#c0c8d8'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #05090e;
+      background-image: radial-gradient(at 5% 5%, rgba(0, 230, 118, 0.04) 0px, transparent 35%),
+        radial-gradient(at 95% 95%, rgba(0, 225, 255, 0.04) 0px, transparent 35%);
+      margin: 0;
+      padding: 0;
+    }
+
+    .matrix-grid {
+      background-size: 50px 50px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 36, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 230, 118, 0.25);
+      box-shadow: 0 10px 30px -15px rgba(0, 230, 118, 0.15);
+    }
+
+    .avatar-circle {
+      box-shadow: 0 0 12px rgba(0, 230, 118, 0.3);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .avatar-circle:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.5);
+    }
+
+    .nav-link {
+      font-size: 11px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      cursor: pointer;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link:hover {
+      color: #00E676;
+    }
+
+    .nav-link.active {
+      color: #00E676;
+      border-bottom-color: #00E676;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .skill-bar {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      overflow: hidden;
+      height: 8px;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #00E676, #00E5FF);
+      width: 0%;
+    }
+
+    .lang-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .lang-dot.native {
+      background: #00E676;
+    }
+
+    .lang-dot.fluent {
+      background: #00E5FF;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+      background: #0f1724;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #00E676;
+      border-radius: 20px;
+    }
+
+    .contact-icon {
+      transition: all 0.2s ease;
+    }
+
+    .contact-icon:hover {
+      transform: translateY(-3px) scale(1.05);
+      color: #00E676;
+    }
+
+    #lightbox {
+      z-index: 99999;
+    }
+
+    .badge-icon {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+
+    .profile-text {
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: #00E676;
+      text-transform: uppercase;
+    }
+
+    .info-block {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .info-block-title {
+      font-size: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .divider-line {
+      height: 1px;
+      background: linear-gradient(to right, rgba(0, 230, 118, 0.15), transparent);
+      margin: 16px 0;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 12px 16px;
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      border-color: rgba(0, 230, 118, 0.3);
+      background: rgba(0, 230, 118, 0.04);
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 0.5rem;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* 语言切换按钮 */
+    .lang-btn {
+      font-size: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: #00E676;
+      color: #00E676;
+    }
+
+    .lang-btn.active {
+      background: rgba(0, 230, 118, 0.15);
+      border-color: #00E676;
+      color: #00E676;
+    }
+
+    .lang-btn-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    /* 双语内容默认显示中文，英文隐藏 */
+    .en {
+      display: none;
+    }
+
+    .lang-en .zh {
+      display: none;
+    }
+
+    .lang-en .en {
+      display: inline;
+    }
+
+    .lang-en .en-block {
+      display: block;
+    }
+
+    .lang-en .zh-block {
+      display: none;
+    }
+
+    .zh {
+      display: inline;
+    }
+
+    .en {
+      display: none;
+    }
+
+    .zh-block {
+      display: block;
+    }
+
+    .en-block {
+      display: none;
+    }
+
+    .lang-en .zh {
+      display: none;
+    }
+
+    .lang-en .en {
+      display: inline;
+    }
+
+    .lang-en .zh-block {
+      display: none;
+    }
+
+    .lang-en .en-block {
+      display: block;
+    }
+  </style>
+</head>
+
+<body class="text-slate-200 antialiased font-sans matrix-grid" id="app">
+
+  <!-- ===== 固定导航 ===== -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-chemDark/80 backdrop-blur-md border-b border-white/5 px-8 py-5">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <span class="font-display font-black text-2xl tracking-wider text-white">BENSON LOI <span class="text-brandGreen">//</span></span>
+        <span class="text-[10px] font-display text-brandCyan bg-brandCyan/10 border border-brandCyan/20 px-3 py-1 rounded font-bold tracking-widest uppercase">
+          <span class="zh">作品集</span><span class="en">PORTFOLIO</span>
+        </span>
+      </div>
+      <nav class="hidden md:flex items-center gap-6">
+        <span class="nav-link active" data-page="page-profile"><span class="zh">[01] 个人档案</span><span class="en">[01] Profile</span></span>
+        <span class="nav-link" data-page="page-intro"><span class="zh">[02] 简介</span><span class="en">[02] Intro</span></span>
+        <span class="nav-link" data-page="page-plan"><span class="zh">[03] 学习计划</span><span class="en">[03] Study Plan</span></span>
+        <span class="nav-link" data-page="page-credentials"><span class="zh">[04] 证书</span><span class="en">[04] Credentials</span></span>
+        <span class="nav-link" data-page="page-videos"><span class="zh">[05] 视频</span><span class="en">[05] Videos</span></span>
+        <span class="nav-link" data-page="page-skills"><span class="zh">[06] 技能</span><span class="en">[06] Skills</span></span>
+        <span class="nav-link" data-page="page-contact"><span class="zh">[07] 联系</span><span class="en">[07] Contact</span></span>
+      </nav>
+      <div class="flex items-center gap-3">
+        <div class="lang-btn-group">
+          <button class="lang-btn active" data-lang="zh">中文</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <span class="text-sm font-display text-slate-400 font-bold tracking-wider hidden sm:inline-block">MACAU <i class="fa-solid fa-arrow-right text-[11px] text-brandGreen mx-1"></i> SYSU</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 主容器 ===== -->
+  <main class="pt-28 pb-16 px-6 max-w-7xl mx-auto">
+
+    <!-- ========================================================= -->
+    <!-- PAGE 1: PROFILE 个人档案 -->
+    <!-- ========================================================= -->
+    <div id="page-profile" class="page active">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 bg-chemCard border border-white/5 rounded-2xl p-8 relative overflow-hidden">
+          <div class="absolute -top-24 -right-24 w-56 h-56 bg-brandGreen/5 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="flex justify-between items-start">
+            <div>
+              <h1 class="text-4xl font-black text-white tracking-wide">Loi Ka Pan</h1>
+              <p class="text-base text-slate-400 mt-0.5">Benson Loi</p>
+              <div class="flex items-center gap-3 mt-2 flex-wrap">
+                <span class="text-[10px] font-display text-brandGreen bg-brandGreen/10 border border-brandGreen/20 px-3 py-1 rounded">🇲🇴 澳门</span>
+                <span class="text-[10px] font-display text-brandCyan bg-brandCyan/10 border border-brandCyan/20 px-3 py-1 rounded"><span class="zh">2009年生</span><span class="en">b. 2009</span></span>
+                <span class="text-[10px] font-display text-amber-400 bg-amber-400/10 border border-amber-400/20 px-3 py-1 rounded"><span class="zh">2026级</span><span class="en">Class of 2026</span></span>
+              </div>
+            </div>
+            <img onclick="openLightbox('https://i.ibb.co/LdS6Rcwn/20260624210255-40-94.jpg','Benson Loi 个人照片','申请者本人的近照。')" src="https://i.ibb.co/LdS6Rcwn/20260624210255-40-94.jpg" alt="Benson Avatar" class="w-28 h-28 rounded-full object-cover border-3 border-brandGreen avatar-circle" />
+          </div>
+          <div class="divider-line"></div>
+          <div class="bg-chemDark/30 border-l-4 border-brandGreen pl-4 py-2.5 rounded-r">
+            <p class="text-sm text-slate-400 italic leading-relaxed">
+              <span class="zh">“化学不仅是分子间的碰撞，更是改变世界的语言。我希望能用工程思维，让绿色化学从实验室走向现实。”</span>
+              <span class="en">"Chemistry is not just about molecular collisions — it's the language that changes the world. I hope to use engineering thinking to bring green chemistry from the lab to reality."</span>
+            </p>
+          </div>
+          <div class="divider-line"></div>
+          <div class="info-block">
+            <div class="info-block-title"><i class="fa-regular fa-building-columns mr-2"></i> <span class="zh">中学经历</span><span class="en">High School</span></div>
+            <ul class="text-sm text-slate-400 leading-relaxed space-y-1 list-disc list-inside">
+              <li><span class="zh">在化学课程中培养了浓厚兴趣，善于观察和思考实验现象</span><span class="en">Developed strong interest in chemistry through coursework, skilled at observing and analyzing experimental phenomena</span></li>
+              <li><span class="zh">通过课堂学习和自主阅读，初步建立了对化学工程的认知</span><span class="en">Built foundational understanding of chemical engineering through class learning and self-study</span></li>
+              <li><span class="zh">认识到化学工程是实现可持续发展的关键领域</span><span class="en">Recognized chemical engineering as a key field for achieving sustainable development</span></li>
+            </ul>
+          </div>
+          <div class="divider-line"></div>
+          <div class="info-block">
+            <div class="info-block-title"><i class="fa-regular fa-file-lines mr-2"></i> <span class="zh">学术成绩</span><span class="en">Academic Results</span></div>
+            <div class="grid grid-cols-2 gap-4 mt-1">
+              <div class="bg-chemDark/40 border border-white/5 rounded-xl p-3 text-center">
+                <span class="text-[10px] text-slate-400">A-Level 数学 (P1-P2)</span>
+                <span class="block font-display text-2xl font-black text-brandGreen">B</span>
+              </div>
+              <div class="bg-chemDark/40 border border-white/5 rounded-xl p-3 text-center">
+                <span class="text-[10px] text-slate-400">IGCSE 数学</span>
+                <span class="block font-display text-2xl font-black text-brandCyan">Grade 7</span>
+              </div>
+            </div>
+          </div>
+          <div class="divider-line"></div>
+          <div class="info-block">
+            <div class="info-block-title"><i class="fa-regular fa-star mr-2"></i> <span class="zh">核心能力</span><span class="en">Core Strengths</span></div>
+            <div class="grid grid-cols-2 gap-3 mt-1">
+              <div class="bg-chemDark/50 p-2.5 rounded-xl border border-white/5 text-center">
+                <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1.5"><i class="fa-solid fa-vial text-brandGreen"></i> <span class="zh">分析精度</span><span class="en">Analytical</span></div>
+                <div class="text-sm font-bold text-white mt-0.5"><span class="zh">数据严谨 · 观察敏锐</span><span class="en">Rigorous · Observant</span></div>
+              </div>
+              <div class="bg-chemDark/50 p-2.5 rounded-xl border border-white/5 text-center">
+                <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1.5"><i class="fa-solid fa-bolt text-brandCyan"></i> <span class="zh">动力执行</span><span class="en">Execution</span></div>
+                <div class="text-sm font-bold text-white mt-0.5"><span class="zh">强动手 · 团队协作</span><span class="en">Hands-on · Teamwork</span></div>
+              </div>
+              <div class="bg-chemDark/50 p-2.5 rounded-xl border border-white/5 text-center">
+                <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1.5"><i class="fa-solid fa-leaf text-emerald-400"></i> <span class="zh">绿色意识</span><span class="en">Green Mindset</span></div>
+                <div class="text-sm font-bold text-white mt-0.5"><span class="zh">可持续 · 生态保护</span><span class="en">Sustainable · Eco-aware</span></div>
+              </div>
+              <div class="bg-chemDark/50 p-2.5 rounded-xl border border-white/5 text-center">
+                <div class="text-[10px] text-slate-400 flex items-center justify-center gap-1.5"><i class="fa-solid fa-globe text-brandCyan"></i> <span class="zh">多元文化</span><span class="en">Multicultural</span></div>
+                <div class="text-sm font-bold text-white mt-0.5">粤 · 普 · 英</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/5 flex items-center gap-3">
+            <div class="w-2.5 h-2.5 rounded-full bg-brandGreen animate-pulse"></div>
+            <span class="text-sm text-slate-400 font-medium"><span class="zh">目标专业：化学工程与工艺</span><span class="en">Target Major: Chemical Engineering</span></span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-chemCard/70 border border-white/5 rounded-2xl p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <i class="fa-solid fa-seedling text-brandGreen text-xl"></i>
+                <span class="section-label text-sm"><span class="zh">兴趣起源</span><span class="en">Origin of Interest</span></span>
+              </div>
+              <p class="profile-text text-slate-400 leading-relaxed">
+                <span class="zh">实验室中的奇妙反应——不同试剂间的多样变化让我着迷。我意识到，要将理想反应安全、高效地放大到全球应用，离不开化学工程过程的深度优化。</span>
+                <span class="en">The fascinating reactions in the lab — the diverse transformations of different reagents — captivated me. I realized that scaling up ideal reactions safely and efficiently for global application requires deep optimization of chemical engineering processes.</span>
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="text-[10px] bg-brandGreen/10 text-brandGreen border border-brandGreen/20 px-3 py-1 rounded">🔬 <span class="zh">实验探索</span><span class="en">Lab Exploration</span></span>
+                <span class="text-[10px] bg-brandCyan/10 text-brandCyan border border-brandCyan/20 px-3 py-1 rounded">⚗️ <span class="zh">反应工程</span><span class="en">Reaction Eng.</span></span>
+                <span class="text-[10px] bg-amber-400/10 text-amber-400 border border-amber-400/20 px-3 py-1 rounded">🧪 <span class="zh">绿色催化</span><span class="en">Green Catalysis</span></span>
+              </div>
+            </div>
+            <div class="text-[11px] font-display text-slate-500 tracking-wider uppercase mt-5">▸ <span class="zh">将分子成功放大</span><span class="en">Scaling molecules up</span></div>
+          </div>
+
+          <div class="bg-gradient-to-br from-chemCard to-slate-900 border border-brandGreen/10 rounded-2xl p-8 flex flex-col justify-between shadow-lg shadow-brandGreen/5">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <i class="fa-solid fa-university text-brandCyan text-xl"></i>
+                <span class="section-label text-sm"><span class="zh">为什么选择中山大学？</span><span class="en">Why Sun Yat-sen University?</span></span>
+              </div>
+              <div class="space-y-3 text-sm text-slate-300 leading-relaxed">
+                <p><span class="text-slate-200 font-medium">▸ <span class="zh">友好环境</span><span class="en">Friendly Environment</span>：</span><span class="zh">对澳门学生非常友好。</span><span class="en">Very welcoming to Macau students.</span></p>
+                <p><span class="text-slate-200 font-medium">▸ <span class="zh">特色方向</span><span class="en">Featured Areas</span>：</span><strong class="text-brandGreen"><span class="zh">海洋化工</span><span class="en">Marine Chemical Eng.</span></strong> <span class="zh">和</span><span class="en">&</span> <strong class="text-brandCyan"><span class="zh">绿色化工</span><span class="en">Green Chemical Eng.</span></strong> <span class="zh">方向特色鲜明。</span><span class="en">are distinctive strengths.</span></p>
+                <p><span class="text-slate-200 font-medium">▸ <span class="zh">设施</span><span class="en">Facilities</span>：</span><span class="zh">世界级实验设施，与个人目标完美契合。</span><span class="en">World-class labs that align perfectly with my goals.</span></p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="text-[10px] bg-brandGreen/10 text-brandGreen border border-brandGreen/20 px-3 py-1 rounded">🌊 <span class="zh">海洋化工</span><span class="en">Marine Chem.</span></span>
+                <span class="text-[10px] bg-brandCyan/10 text-brandCyan border border-brandCyan/20 px-3 py-1 rounded">♻️ <span class="zh">绿色工艺</span><span class="en">Green Process</span></span>
+                <span class="text-[10px] bg-purple-400/10 text-purple-400 border border-purple-400/20 px-3 py-1 rounded">🏆 <span class="zh">双一流</span><span class="en">Double First-Class</span></span>
+              </div>
+            </div>
+            <div class="text-[11px] font-display text-brandGreen font-bold tracking-wider uppercase mt-5">▸ <span class="zh">核心目标：SYSU · 2026</span><span class="en">Core Goal: SYSU · 2026</span></div>
+          </div>
+
+          <div class="md:col-span-2 bg-chemDark/30 border border-white/5 rounded-xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+              <i class="fa-solid fa-campground text-brandGold text-xl"></i>
+              <span class="section-label text-sm"><span class="zh">营地与训练营经历</span><span class="en">Camps & Training</span></span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="bg-chemDark/40 border border-white/5 rounded-lg p-3 text-center">
+                <i class="fa-solid fa-graduation-cap text-brandGreen text-xl block mb-1.5"></i>
+                <span class="text-sm font-medium text-white"><span class="zh">内地大学夏令营</span><span class="en">Mainland University Summer Camp</span></span>
+                <span class="text-[10px] text-slate-400 block mt-0.5"><span class="zh">学术体验 · 文化交流</span><span class="en">Academics · Culture</span></span>
+              </div>
+              <div class="bg-chemDark/40 border border-white/5 rounded-lg p-3 text-center">
+                <i class="fa-solid fa-ship text-brandCyan text-xl block mb-1.5"></i>
+                <span class="text-sm font-medium text-white"><span class="zh">海关营</span><span class="en">Customs Camp</span></span>
+                <span class="text-[10px] text-slate-400 block mt-0.5"><span class="zh">纪律训练 · 团队协作</span><span class="en">Discipline · Teamwork</span></span>
+              </div>
+              <div class="bg-chemDark/40 border border-white/5 rounded-lg p-3 text-center">
+                <i class="fa-solid fa-shield-halved text-amber-400 text-xl block mb-1.5"></i>
+                <span class="text-sm font-medium text-white"><span class="zh">治安警察局营</span><span class="en">Police Camp</span></span>
+                <span class="text-[10px] text-slate-400 block mt-0.5"><span class="zh">纪律 · 领导力 · 体能</span><span class="en">Discipline · Leadership · Fitness</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 2: INTRO 个人简介 -->
+    <!-- ========================================================= -->
+    <div id="page-intro" class="page">
+      <section class="max-w-4xl mx-auto">
+        <div class="bg-chemCard border border-white/5 rounded-2xl p-10 relative overflow-hidden">
+          <div class="absolute -top-32 -right-32 w-72 h-72 bg-brandGreen/5 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-32 -left-32 w-72 h-72 bg-brandCyan/5 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="mb-8 text-center">
+              <span class="section-label">▸ <span class="zh">个人简介</span><span class="en">About Me</span></span>
+              <h2 class="text-3xl font-bold text-white mt-2"><span class="zh">关于我</span><span class="en">About Me</span></h2>
+              <div class="w-16 h-0.5 bg-brandGreen/50 mx-auto mt-3"></div>
+            </div>
+            <div class="space-y-6 text-base text-slate-300 leading-relaxed">
+              <div class="bg-chemDark/30 border-l-4 border-brandGreen pl-5 py-3 rounded-r">
+                <p class="text-lg text-white font-medium">
+                  <span class="zh">“化学不仅是分子间的碰撞，更是改变世界的语言。”</span>
+                  <span class="en">"Chemistry is not just about molecular collisions — it's the language that changes the world."</span>
+                </p>
+              </div>
+              <p>
+                <span class="zh">我是一名来自澳门的学生。我性格活泼好动，动手能力强，在观察实验现象和整理数据时又能保持高度严谨。</span>
+                <span class="en">I am a student from Macau. I am energetic and hands-on, yet I maintain rigor when observing experimental phenomena and organizing data.</span>
+              </p>
+              <p>
+                <span class="zh">我始终对化学充满热情，尤其着迷于探索化学反应背后的原理，并希望未来能将核心化学理论转化为实际的工程应用。</span>
+                <span class="en">I have always been passionate about chemistry, particularly fascinated by the principles behind chemical reactions. I hope to translate core chemical theories into practical engineering applications in the future.</span>
+              </p>
+              <p>
+                <span class="zh">在中学阶段，化学课堂上的实验操作和日常生活中的化学现象激发了我对这门学科的浓厚兴趣。我通过自主阅读和网络课程，初步了解了化学工程的基础知识，并深刻认识到化学工程是实现可持续发展的关键桥梁。</span>
+                <span class="en">During high school, lab experiments and everyday chemical phenomena sparked my deep interest in this subject. Through self-study and online courses, I gained foundational knowledge of chemical engineering and came to recognize it as a key bridge to sustainable development.</span>
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/5">
+                <div class="bg-chemDark/30 border border-white/5 rounded-xl p-4 text-center">
+                  <i class="fa-solid fa-flask text-brandGreen text-2xl block mb-2"></i>
+                  <span class="text-sm text-slate-300"><span class="zh">化学热情</span><span class="en">Chemistry Passion</span></span>
+                  <p class="text-xs text-slate-400 mt-1"><span class="zh">探索反应 · 工程转化</span><span class="en">Reactions · Engineering</span></p>
+                </div>
+                <div class="bg-chemDark/30 border border-white/5 rounded-xl p-4 text-center">
+                  <i class="fa-solid fa-hand text-brandCyan text-2xl block mb-2"></i>
+                  <span class="text-sm text-slate-300"><span class="zh">动手能力</span><span class="en">Hands-on Skills</span></span>
+                  <p class="text-xs text-slate-400 mt-1"><span class="zh">实验操作 · 数据严谨</span><span class="en">Lab Work · Rigor</span></p>
+                </div>
+                <div class="bg-chemDark/30 border border-white/5 rounded-xl p-4 text-center">
+                  <i class="fa-solid fa-leaf text-emerald-400 text-2xl block mb-2"></i>
+                  <span class="text-sm text-slate-300"><span class="zh">可持续发展</span><span class="en">Sustainability</span></span>
+                  <p class="text-xs text-slate-400 mt-1"><span class="zh">绿色化学 · 生态责任</span><span class="en">Green Chemistry · Eco-Responsibility</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 3: STUDY PLAN 学习计划 -->
+    <!-- ========================================================= -->
+    <div id="page-plan" class="page">
+      <section class="bg-chemCard border border-white/5 rounded-2xl p-8">
+        <div class="mb-8">
+          <span class="section-label">▸ <span class="zh">课程架构</span><span class="en">Curriculum Framework</span></span>
+          <h2 class="text-3xl font-bold text-white mt-1"><span class="zh">战略学术发展时间线</span><span class="en">Strategic Academic Timeline</span></h2>
+          <p class="text-base text-slate-400 mt-1.5"><span class="zh">四年的系统规划，从基础夯实到区域影响力构建。</span><span class="en">A four-year systematic plan from foundation building to regional impact.</span></p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-chemDark/40 border border-white/5 p-5 rounded-xl relative group">
+            <div class="absolute top-4 right-4 font-display font-black text-2xl text-white/5 group-hover:text-brandGreen/10 transition-colors">Y1</div>
+            <span class="text-sm font-display font-bold text-brandGreen bg-brandGreen/10 px-3 py-1 rounded"><span class="zh">第一年</span><span class="en">Year 1</span></span>
+            <h4 class="text-lg font-bold text-white mt-3 mb-2"><span class="zh">基础夯实</span><span class="en">Foundation Building</span></h4>
+            <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">高等数学、物理、无机/有机化学基础，实验室仪器操作与安全规范。</span><span class="en">Advanced Math, Physics, Inorganic/Organic Chemistry, lab instrument operation and safety protocols.</span></p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="text-[9px] bg-brandGreen/10 text-brandGreen px-2 py-0.5 rounded"><span class="zh">高等数学</span><span class="en">Advanced Math</span></span>
+              <span class="text-[9px] bg-brandCyan/10 text-brandCyan px-2 py-0.5 rounded"><span class="zh">无机化学</span><span class="en">Inorganic Chem.</span></span>
+              <span class="text-[9px] bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded"><span class="zh">实验室安全</span><span class="en">Lab Safety</span></span>
+            </div>
+          </div>
+          <div class="bg-chemDark/40 border border-white/5 p-5 rounded-xl relative group">
+            <div class="absolute top-4 right-4 font-display font-black text-2xl text-white/5 group-hover:text-brandGreen/10 transition-colors">Y2</div>
+            <span class="text-sm font-display font-bold text-brandCyan bg-brandCyan/10 px-3 py-1 rounded"><span class="zh">第二年</span><span class="en">Year 2</span></span>
+            <h4 class="text-lg font-bold text-white mt-3 mb-2"><span class="zh">核心工程深入</span><span class="en">Core Engineering</span></h4>
+            <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">化工热力学、传递过程，积极积累实验室操作经验。</span><span class="en">Chemical Thermodynamics, Transport Phenomena, actively building lab experience.</span></p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="text-[9px] bg-brandCyan/10 text-brandCyan px-2 py-0.5 rounded"><span class="zh">化工热力学</span><span class="en">Thermodynamics</span></span>
+              <span class="text-[9px] bg-brandGreen/10 text-brandGreen px-2 py-0.5 rounded"><span class="zh">传递现象</span><span class="en">Transport Phen.</span></span>
+              <span class="text-[9px] bg-purple-400/10 text-purple-400 px-2 py-0.5 rounded"><span class="zh">实验设计</span><span class="en">Exp. Design</span></span>
+            </div>
+          </div>
+          <div class="bg-chemDark/40 border border-white/5 p-5 rounded-xl relative group">
+            <div class="absolute top-4 right-4 font-display font-black text-2xl text-white/5 group-hover:text-brandGreen/10 transition-colors">Y3</div>
+            <span class="text-sm font-display font-bold text-amber-400 bg-amber-400/10 px-3 py-1 rounded"><span class="zh">第三年</span><span class="en">Year 3</span></span>
+            <h4 class="text-lg font-bold text-white mt-3 mb-2"><span class="zh">研究 & 仿真</span><span class="en">Research & Simulation</span></h4>
+            <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">嵌入研究项目，学习化工过程仿真软件与计算建模系统。</span><span class="en">Engage in research projects, learn process simulation software and computational modeling.</span></p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="text-[9px] bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded">Aspen Plus</span>
+              <span class="text-[9px] bg-brandCyan/10 text-brandCyan px-2 py-0.5 rounded">CFD</span>
+              <span class="text-[9px] bg-brandGreen/10 text-brandGreen px-2 py-0.5 rounded"><span class="zh">科研项目</span><span class="en">Research</span></span>
+            </div>
+          </div>
+          <div class="bg-chemDark/40 border border-white/5 p-5 rounded-xl relative group">
+            <div class="absolute top-4 right-4 font-display font-black text-2xl text-white/5 group-hover:text-brandGreen/10 transition-colors">Y4</div>
+            <span class="text-sm font-display font-bold text-purple-400 bg-purple-400/10 px-3 py-1 rounded"><span class="zh">第四年</span><span class="en">Year 4</span></span>
+            <h4 class="text-lg font-bold text-white mt-3 mb-2"><span class="zh">论文 & 区域影响</span><span class="en">Thesis & Regional Impact</span></h4>
+            <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">可持续发展毕业论文，将高效化学解决方案部署到大湾区。</span><span class="en">Sustainability thesis, deploying efficient chemical solutions to the Greater Bay Area.</span></p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              <span class="text-[9px] bg-purple-400/10 text-purple-400 px-2 py-0.5 rounded"><span class="zh">毕业设计</span><span class="en">Thesis</span></span>
+              <span class="text-[9px] bg-brandGreen/10 text-brandGreen px-2 py-0.5 rounded"><span class="zh">大湾区实习</span><span class="en">GBA Internship</span></span>
+              <span class="text-[9px] bg-brandCyan/10 text-brandCyan px-2 py-0.5 rounded"><span class="zh">学术发表</span><span class="en">Publication</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-8 bg-gradient-to-r from-emerald-950/40 to-cyan-950/30 border border-brandGreen/10 rounded-xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div class="space-y-2">
+            <div class="text-base font-bold text-brandGreen flex items-center gap-2"><i class="fa-solid fa-earth-asia"></i> ▸ <span class="zh">未来愿景 · 绿色进化</span><span class="en">Future Vision · Green Evolution</span></div>
+            <p class="text-sm text-slate-300 max-w-3xl leading-relaxed"><span class="zh">重点关注 </span><span class="en">Focus on </span><strong class="text-brandGreen"><span class="zh">绿色海洋化学</span><span class="en">Green Marine Chemistry</span></strong><span class="zh">，研究低污染、高可持续的生产循环，用工程创新解决生态挑战，为澳门及大湾区做出贡献。</span><span class="en"> — researching low-pollution, highly sustainable production cycles, using engineering innovation to solve ecological challenges and contribute to Macau and the Greater Bay Area.</span></p>
+          </div>
+          <div class="flex flex-col items-end gap-1.5">
+            <div class="text-sm font-display font-black text-slate-500 tracking-widest border border-white/10 px-4 py-2 rounded uppercase whitespace-nowrap"><span class="zh">大湾区生态系统</span><span class="en">GBA Ecosystem</span></div>
+            <span class="text-[10px] text-slate-500"><span class="zh">目标：2030 绿色化工先锋</span><span class="en">Goal: 2030 Green Chemical Pioneer</span></span>
+          </div>
+        </div>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-chemDark/30 border border-white/5 rounded-lg p-4 text-center">
+            <span class="text-xs text-slate-400">GPA <span class="zh">目标</span><span class="en">Target</span></span>
+            <span class="block font-display text-2xl font-black text-brandGreen">3.8+</span>
+          </div>
+          <div class="bg-chemDark/30 border border-white/5 rounded-lg p-4 text-center">
+            <span class="text-xs text-slate-400"><span class="zh">科研参与</span><span class="en">Research Projects</span></span>
+            <span class="block font-display text-2xl font-black text-brandCyan">≥3</span>
+          </div>
+          <div class="bg-chemDark/30 border border-white/5 rounded-lg p-4 text-center">
+            <span class="text-xs text-slate-400"><span class="zh">学术产出</span><span class="en">Publications</span></span>
+            <span class="block font-display text-2xl font-black text-amber-400">1-2</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 4: CREDENTIALS 证书（已添加海关证书） -->
+    <!-- ========================================================= -->
+    <div id="page-credentials" class="page">
+      <section class="space-y-8">
+        <!-- 证书作用说明（已添加海关证书说明） -->
+        <div class="bg-chemCard border border-white/5 rounded-2xl p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <i class="fa-solid fa-certificate text-brandGreen text-2xl"></i>
+            <span class="section-label">▸ <span class="zh">证书作用</span><span class="en">Certificate Significance</span></span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-chemDark/30 border border-white/5 rounded-xl p-5">
+              <h4 class="text-base font-bold text-brandGreen mb-2">🏆 <span class="zh">大熊猫保护证书</span><span class="en">Panda Conservation Certificate</span></h4>
+              <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">证明我具备生态保护意识与社会责任感，愿意为可持续发展贡献力量。体现了跨学科思维——将化学工程与环境保护相结合的理念。</span><span class="en">Demonstrates ecological awareness and social responsibility, willingness to contribute to sustainability. Reflects interdisciplinary thinking — integrating chemical engineering with environmental protection.</span></p>
+            </div>
+            <div class="bg-chemDark/30 border border-white/5 rounded-xl p-5">
+              <h4 class="text-base font-bold text-brandCyan mb-2">💃 <span class="zh">舞蹈世界杯冠军</span><span class="en">Dance World Cup Champion</span></h4>
+              <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">展示我的团队协作能力、舞台表现力与坚持不懈的精神。舞蹈训练培养了良好的节奏感与身体协调性，也锻炼了抗压能力。</span><span class="en">Showcases teamwork, stage presence, and perseverance. Dance training developed rhythm, coordination, and the ability to perform under pressure.</span></p>
+            </div>
+            <div class="bg-chemDark/30 border border-white/5 rounded-xl p-5">
+              <h4 class="text-base font-bold text-brandGold mb-2">🤾 <span class="zh">学界手球奖牌</span><span class="en">Handball Medals</span></h4>
+              <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">体现我的竞技精神、团队合作与体能素质。手球运动培养了快速决策能力和战术意识，这些品质对工程实践同样重要。</span><span class="en">Reflects competitive spirit, teamwork, and physical fitness. Handball developed quick decision-making and tactical awareness — qualities equally important in engineering practice.</span></p>
+            </div>
+            <div class="bg-chemDark/30 border border-white/5 rounded-xl p-5">
+              <h4 class="text-base font-bold text-brandSilver mb-2">💻 MOS 认证</h4>
+              <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">证明我具备数字化办公能力，能够熟练运用办公软件进行数据分析、报告撰写与学术展示。这是现代工程师的基本素养。</span><span class="en">Demonstrates digital literacy — proficiency in data analysis, report writing, and academic presentation using office software. An essential competency for modern engineers.</span></p>
+            </div>
+            <div class="bg-chemDark/30 border border-white/5 rounded-xl p-5">
+              <h4 class="text-base font-bold text-amber-400 mb-2">🗣️ GAPSK <span class="zh">普通话水平测试</span><span class="en">Mandarin Proficiency Test</span></h4>
+              <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">证明我的普通话能力达到流利水平。作为来自澳门的学生，良好的普通话能力有助于我在内地高校的学习与交流，也能让我更好地融入中山大学的学术环境。</span><span class="en">Certifies my Mandarin proficiency at a fluent level. As a student from Macau, strong Mandarin skills facilitate learning and communication at mainland universities, and help me integrate into the academic environment at Sun Yat-sen University.</span></p>
+            </div>
+            <!-- 新增：海关证书作用 -->
+            <div class="bg-chemDark/30 border border-white/5 rounded-xl p-5">
+              <h4 class="text-base font-bold text-brandCyan mb-2">🛃 <span class="zh">澳门海关《守正之星》培训</span><span class="en">Macau Customs "Star of Integrity" Training</span></h4>
+              <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">完成由澳门海关举办的纪律与领导力培训计划。该培训强化了我的纪律意识、团队协作能力和责任感，也让我对公共服务的价值有了更深刻的理解。这些品质对未来的工程职业道德建设具有重要意义。</span><span class="en">Completed a discipline and leadership training program organized by the Macau Customs Service. This training strengthened my sense of discipline, teamwork, and responsibility, and deepened my understanding of the value of public service. These qualities are significant for building professional ethics in future engineering practice.</span></p>
+            </div>
+          </div>
+          <div class="mt-4 p-4 bg-brandGreen/5 border border-brandGreen/20 rounded-xl">
+            <p class="text-sm text-slate-300 leading-relaxed"><span class="text-brandGreen font-bold">▸ <span class="zh">整体意义</span><span class="en">Overall Significance</span>：</span><span class="zh">这些证书从</span><span class="en">These certificates reflect </span><strong class="text-white"><span class="zh">生态意识、艺术修养、体育精神、数字素养、语言能力、纪律与领导力</span><span class="en">ecological awareness, artistic achievement, sportsmanship, digital literacy, language proficiency, and discipline & leadership</span></strong><span class="zh">六个维度，展现了我作为一位全面发展、具备多元能力的申请者形象。</span><span class="en"> — presenting me as a well-rounded applicant with diverse capabilities.</span></p>
+          </div>
+        </div>
+
+        <!-- 证书卡片展示（已添加海关证书卡片） -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <i class="fa-solid fa-images text-brandCyan text-2xl"></i>
+            <span class="section-label">▸ <span class="zh">证书展示</span><span class="en">Certificate Gallery</span></span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 大熊猫 -->
+            <div class="glass-card rounded-xl p-5 flex gap-5 cursor-pointer items-center" onclick="openLightbox('https://i.ibb.co/N6ttzcg7/20260624214055-75-26.jpg','中国大熊猫保护研究中心证书','完成大熊猫饲养员志愿者培训。')">
+              <div class="w-1/3 aspect-square bg-chemDark rounded-lg overflow-hidden border border-white/5 flex-shrink-0 relative">
+                <img src="https://i.ibb.co/N6ttzcg7/20260624214055-75-26.jpg" alt="大熊猫保护证书" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"><i class="fa-solid fa-expand text-sm text-brandGreen"></i></div>
+              </div>
+              <div class="flex flex-col justify-between h-full py-1">
+                <div>
+                  <span class="text-[9px] font-display font-bold px-2 py-0.5 bg-brandGreen/10 text-brandGreen border border-brandGreen/20 rounded uppercase tracking-wider"><span class="zh">生态保护</span><span class="en">Ecology</span></span>
+                  <h4 class="text-base font-bold text-white mt-2 line-clamp-1"><span class="zh">大熊猫保护与饲养</span><span class="en">Panda Conservation</span></h4>
+                  <p class="text-sm text-slate-400 mt-1 line-clamp-2"><span class="zh">饲养员志愿者培训</span><span class="en">Keeper Volunteer Training</span></p>
+                </div>
+                <div class="text-[9px] font-display text-slate-500 flex justify-between mt-3"><span>2023.08</span><span class="text-brandGreen font-bold font-display">[ <span class="zh">证书</span><span class="en">Cert</span> ]</span></div>
+              </div>
+            </div>
+
+            <!-- 舞蹈 -->
+            <div class="glass-card rounded-xl p-5 flex gap-5 cursor-pointer items-center" onclick="openLightbox('https://i.ibb.co/gNsvw62/20260624005800-63-26.jpg','Dance World Cup Asia 澳门区冠军','儿童大组街舞项目第一名。')">
+              <div class="w-1/3 aspect-square bg-chemDark rounded-lg overflow-hidden border border-white/5 flex-shrink-0 relative">
+                <img src="https://i.ibb.co/gNsvw62/20260624005800-63-26.jpg" alt="舞蹈比赛奖牌" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"><i class="fa-solid fa-expand text-sm text-brandCyan"></i></div>
+              </div>
+              <div class="flex flex-col justify-between h-full py-1">
+                <div>
+                  <span class="text-[9px] font-display font-bold px-2 py-0.5 bg-brandCyan/10 text-brandCyan border border-brandCyan/20 rounded uppercase tracking-wider"><span class="zh">艺术竞技</span><span class="en">Arts & Sports</span></span>
+                  <h4 class="text-base font-bold text-white mt-2 line-clamp-1"><span class="zh">舞蹈世界杯冠军</span><span class="en">Dance World Cup</span></h4>
+                  <p class="text-sm text-slate-400 mt-1 line-clamp-2"><span class="zh">儿童大组街舞第一名</span><span class="en">Kids Group Hip-Hop Champion</span></p>
+                </div>
+                <div class="text-[9px] font-display text-slate-500 flex justify-between mt-3"><span>2020.07</span><span class="text-brandCyan font-bold font-display">[ <span class="zh">证书</span><span class="en">Cert</span> ]</span></div>
+              </div>
+            </div>
+
+            <!-- 手球 -->
+            <div class="glass-card rounded-xl p-5 flex gap-5 cursor-pointer items-center" onclick="openLightbox('https://i.ibb.co/d05f3Sfs/20260624001417-62-26.jpg','澳门学界手球锦标赛奖牌','2023/2024季军 · 2024/2025亚军。')">
+              <div class="w-1/3 aspect-square bg-chemDark rounded-lg overflow-hidden border border-white/5 flex-shrink-0 relative">
+                <img src="https://i.ibb.co/d05f3Sfs/20260624001417-62-26.jpg" alt="手球奖牌" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"><i class="fa-solid fa-expand text-sm text-brandGold"></i></div>
+              </div>
+              <div class="flex flex-col justify-between h-full py-1">
+                <div>
+                  <span class="text-[9px] font-display font-bold px-2 py-0.5 bg-brandGold/10 text-brandGold border border-brandGold/20 rounded uppercase tracking-wider"><span class="zh">体育竞技</span><span class="en">Sports</span></span>
+                  <h4 class="text-base font-bold text-white mt-2 line-clamp-1"><span class="zh">学界手球领奖台</span><span class="en">Handball Medalist</span></h4>
+                  <p class="text-sm text-slate-400 mt-1 line-clamp-2"><span class="zh">季军 · 亚军</span><span class="en">Bronze · Silver</span></p>
+                </div>
+                <div class="text-[9px] font-display text-slate-500 flex justify-between mt-3"><span>2023-2025</span><span class="text-brandGold font-bold font-display">[ <span class="zh">证书</span><span class="en">Cert</span> ]</span></div>
+              </div>
+            </div>
+
+            <!-- MOS -->
+            <div class="glass-card rounded-xl p-5 flex gap-5 cursor-pointer items-center" onclick="openLightbox('https://i.ibb.co/8LHt6PD9/20260624224659-99-26.jpg','Microsoft Office Specialist (MOS) 认证','微软Office专家认证。')">
+              <div class="w-1/3 aspect-square bg-chemDark rounded-lg overflow-hidden border border-white/5 flex-shrink-0 relative">
+                <img src="https://i.ibb.co/8LHt6PD9/20260624224659-99-26.jpg" alt="MOS证书" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"><i class="fa-solid fa-expand text-sm text-brandSilver"></i></div>
+              </div>
+              <div class="flex flex-col justify-between h-full py-1">
+                <div>
+                  <span class="text-[9px] font-display font-bold px-2 py-0.5 bg-brandSilver/10 text-brandSilver border border-brandSilver/20 rounded uppercase tracking-wider"><span class="zh">数字素养</span><span class="en">Digital Literacy</span></span>
+                  <h4 class="text-base font-bold text-white mt-2 line-clamp-1">MOS <span class="zh">认证</span><span class="en">Certification</span></h4>
+                  <p class="text-sm text-slate-400 mt-1 line-clamp-2"><span class="zh">微软Office专家</span><span class="en">Microsoft Office Specialist</span></p>
+                </div>
+                <div class="text-[9px] font-display text-slate-500 flex justify-between mt-3"><span>2025</span><span class="text-brandSilver font-bold font-display">[ <span class="zh">证书</span><span class="en">Cert</span> ]</span></div>
+              </div>
+            </div>
+
+            <!-- GAPSK -->
+            <div class="glass-card rounded-xl p-5 flex gap-5 cursor-pointer items-center" onclick="openLightbox('https://i.ibb.co/KcXBP0Px/20260628140821-105-26.jpg','GAPSK 普通话水平测试证书','证明普通话能力水平。')">
+              <div class="w-1/3 aspect-square bg-chemDark rounded-lg overflow-hidden border border-white/5 flex-shrink-0 relative">
+                <img src="https://i.ibb.co/KcXBP0Px/20260628140821-105-26.jpg" alt="GAPSK证书" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"><i class="fa-solid fa-expand text-sm text-brandGreen"></i></div>
+              </div>
+              <div class="flex flex-col justify-between h-full py-1">
+                <div>
+                  <span class="text-[9px] font-display font-bold px-2 py-0.5 bg-brandGreen/10 text-brandGreen border border-brandGreen/20 rounded uppercase tracking-wider"><span class="zh">语言能力</span><span class="en">Language</span></span>
+                  <h4 class="text-base font-bold text-white mt-2 line-clamp-1">GAPSK <span class="zh">普通话测试</span><span class="en">Mandarin Test</span></h4>
+                  <p class="text-sm text-slate-400 mt-1 line-clamp-2"><span class="zh">普通话能力认证</span><span class="en">Mandarin Proficiency</span></p>
+                </div>
+                <div class="text-[9px] font-display text-slate-500 flex justify-between mt-3"><span>2026</span><span class="text-brandGreen font-bold font-display">[ <span class="zh">证书</span><span class="en">Cert</span> ]</span></div>
+              </div>
+            </div>
+
+            <!-- ===== 新增：澳门海关《守正之星》证书 ===== -->
+            <div class="glass-card rounded-xl p-5 flex gap-5 cursor-pointer items-center" onclick="openLightbox('https://i.ibb.co/fYnpLNDp/20260628144410-111-26.jpg','澳门海关《守正之星》培训计划证书','完成澳门海关举办的纪律与领导力培训。')">
+              <div class="w-1/3 aspect-square bg-chemDark rounded-lg overflow-hidden border border-white/5 flex-shrink-0 relative">
+                <img src="https://i.ibb.co/fYnpLNDp/20260628144410-111-26.jpg" alt="海关守正之星证书" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity"><i class="fa-solid fa-expand text-sm text-brandCyan"></i></div>
+              </div>
+              <div class="flex flex-col justify-between h-full py-1">
+                <div>
+                  <span class="text-[9px] font-display font-bold px-2 py-0.5 bg-brandCyan/10 text-brandCyan border border-brandCyan/20 rounded uppercase tracking-wider"><span class="zh">纪律与领导力</span><span class="en">Discipline & Leadership</span></span>
+                  <h4 class="text-base font-bold text-white mt-2 line-clamp-1"><span class="zh">海关《守正之星》培训</span><span class="en">Customs "Star of Integrity"</span></h4>
+                  <p class="text-sm text-slate-400 mt-1 line-clamp-2"><span class="zh">纪律训练 · 团队协作 · 领导力</span><span class="en">Discipline · Teamwork · Leadership</span></p>
+                </div>
+                <div class="text-[9px] font-display text-slate-500 flex justify-between mt-3"><span>2025.08</span><span class="text-brandCyan font-bold font-display">[ <span class="zh">证书</span><span class="en">Cert</span> ]</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 5: VIDEOS 视频 -->
+    <!-- ========================================================= -->
+    <div id="page-videos" class="page">
+      <section class="space-y-8">
+        <div class="bg-chemCard border border-white/5 rounded-2xl p-8">
+          <div class="flex items-center gap-3 mb-4">
+            <i class="fa-solid fa-video text-brandCyan text-2xl"></i>
+            <span class="section-label">▸ <span class="zh">视频作用</span><span class="en">Video Significance</span></span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="bg-chemDark/30 border border-white/5 rounded-xl p-5">
+              <h4 class="text-base font-bold text-brandCyan mb-2">🧪 <span class="zh">F5B 化学考试项目</span><span class="en">F5B Chemistry Project</span></h4>
+              <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">这是我中学阶段重要的化学项目成果展示。视频记录了团队从选题、实验设计到最终汇报的完整过程，体现了我对化学知识的实际应用能力、团队协作精神和项目管理意识。这个项目让我初步体验了“将理论转化为实践”的工程思维。</span><span class="en">This video showcases my important chemistry project from high school. It documents the complete process from topic selection, experimental design to final presentation, demonstrating my ability to apply chemistry knowledge, teamwork spirit, and project management awareness. This project gave me an initial experience of "translating theory into practice" — the essence of engineering thinking.</span></p>
+            </div>
+            <div class="bg-chemDark/30 border border-white/5 rounded-xl p-5">
+              <h4 class="text-base font-bold text-amber-400 mb-2">📽️ <span class="zh">澳门街牌文化记录</span><span class="en">Macau Street Sign Documentary</span></h4>
+              <p class="text-sm text-slate-400 leading-relaxed"><span class="zh">这是一部关于澳门城市记忆的纪录片。我通过镜头探索了百年街牌背后的故事，展现了澳门中西文化交融的历史脉络。这个作品体现了我对本土文化的关注、叙事表达能力以及跨学科的人文素养——这些品质对未来的工程伦理与社会责任认知同样重要。</span><span class="en">This is a documentary about Macau's urban memory. Through the lens, I explored the stories behind century-old street signs, revealing Macau's unique blend of Chinese and Western cultures. This work reflects my attention to local culture, narrative skills, and interdisciplinary humanities perspective — qualities equally important for engineering ethics and social responsibility.</span></p>
+            </div>
+          </div>
+          <div class="mt-4 p-4 bg-brandCyan/5 border border-brandCyan/20 rounded-xl">
+            <p class="text-sm text-slate-300 leading-relaxed"><span class="text-brandCyan font-bold">▸ <span class="zh">整体意义</span><span class="en">Overall Significance</span>：</span><span class="zh">两个视频分别从</span><span class="en">The two videos represent </span><strong class="text-white"><span class="zh">学术实践</span><span class="en">academic practice</span></strong><span class="zh">和</span><span class="en"> and </span><strong class="text-white"><span class="zh">文化探索</span><span class="en">cultural exploration</span></strong><span class="zh">两个角度，展示了我的多元化能力——既有化学工程方向的实践尝试，也有人文社科的观察与表达。这种</span><span class="en"> — demonstrating my diverse abilities: practical attempts in chemical engineering, as well as observation and expression in the humanities. This </span><strong class="text-brandGreen"><span class="zh">跨学科视野</span><span class="en">interdisciplinary vision</span></strong><span class="zh">正是未来工程师所需的重要素质。</span><span class="en"> is exactly what future engineers need.</span></p>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <i class="fa-brands fa-youtube text-red-500 text-2xl"></i>
+            <span class="section-label">▸ <span class="zh">视频展示</span><span class="en">Video Gallery</span></span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="glass-card rounded-xl p-5 flex flex-col gap-3 cursor-pointer" onclick="window.open('https://youtu.be/9JsVvetUh_I?si=SYGxY65rV-EEj5uw', '_blank')">
+              <div class="relative w-full aspect-video bg-chemDark rounded-lg overflow-hidden border border-white/5 flex-shrink-0 group">
+                <img src="https://img.youtube.com/vi/9JsVvetUh_I/hqdefault.jpg" alt="化学项目视频封面" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity">
+                  <i class="fa-brands fa-youtube text-5xl text-red-600 drop-shadow-lg"></i>
+                </div>
+                <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-0.5 rounded font-display">YouTube</div>
+              </div>
+              <div>
+                <span class="text-[9px] font-display font-bold px-2 py-0.5 bg-brandCyan/10 text-brandCyan border border-brandCyan/20 rounded uppercase tracking-wider"><span class="zh">学术项目</span><span class="en">Academic</span></span>
+                <h4 class="text-base font-bold text-white mt-2"><span class="zh">F5B 化学考试项目</span><span class="en">F5B Chemistry Project</span></h4>
+                <p class="text-sm text-slate-400 mt-1"><span class="zh">第二学期化学项目展示 · 团队合作</span><span class="en">Semester 2 Chemistry Project · Teamwork</span></p>
+                <div class="text-[9px] font-display text-slate-500 flex justify-between mt-3"><span>2026.06.11</span><span class="text-brandCyan font-bold font-display">[ <span class="zh">视频</span><span class="en">Video</span> ]</span></div>
+              </div>
+            </div>
+
+            <div class="glass-card rounded-xl p-5 flex flex-col gap-3 cursor-pointer" onclick="window.open('https://youtu.be/aJM0yH2QWaw?si=3S9md4JNQ53YzXFq', '_blank')">
+              <div class="relative w-full aspect-video bg-chemDark rounded-lg overflow-hidden border border-white/5 flex-shrink-0 group">
+                <img src="https://img.youtube.com/vi/aJM0yH2QWaw/hqdefault.jpg" alt="澳门街牌文化视频封面" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-80 group-hover:opacity-100 transition-opacity">
+                  <i class="fa-brands fa-youtube text-5xl text-red-600 drop-shadow-lg"></i>
+                </div>
+                <div class="absolute bottom-2 right-2 bg-black/70 text-white text-[10px] px-2 py-0.5 rounded font-display">YouTube</div>
+              </div>
+              <div>
+                <span class="text-[9px] font-display font-bold px-2 py-0.5 bg-amber-400/10 text-amber-400 border border-amber-400/20 rounded uppercase tracking-wider"><span class="zh">文化探索</span><span class="en">Culture</span></span>
+                <h4 class="text-base font-bold text-white mt-2"><span class="zh">澳门街牌文化记录</span><span class="en">Macau Street Sign Documentary</span></h4>
+                <p class="text-sm text-slate-400 mt-1"><span class="zh">探索百年街牌故事 · 城市记忆</span><span class="en">Century-old Stories · Urban Memory</span></p>
+                <div class="text-[9px] font-display text-slate-500 flex justify-between mt-3"><span>2026.06.22</span><span class="text-amber-400 font-bold font-display">[ <span class="zh">纪录片</span><span class="en">Doc</span> ]</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 6: SKILLS 技能 -->
+    <!-- ========================================================= -->
+    <div id="page-skills" class="page">
+      <section class="bg-chemCard border border-white/5 rounded-2xl p-8">
+        <div class="mb-8">
+          <span class="section-label">▸ <span class="zh">综合素质</span><span class="en">Comprehensive Skills</span></span>
+          <h2 class="text-3xl font-bold text-white mt-1"><span class="zh">我的技能矩阵</span><span class="en">My Skills Matrix</span></h2>
+          <p class="text-base text-slate-400 mt-1.5"><span class="zh">语言 · 运动 · 志愿者 · 数字技能 · 实验技术</span><span class="en">Languages · Sports · Volunteer · Digital · Lab</span></p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- 1. 语言 -->
+          <div class="bg-chemDark/40 border border-white/5 rounded-xl p-5">
+            <div class="flex items-center gap-3 mb-4">
+              <i class="fa-solid fa-language text-brandCyan text-2xl"></i>
+              <h3 class="text-lg font-bold text-white">▸ <span class="zh">语言能力</span><span class="en">Languages</span></h3>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center"><span class="lang-dot native"></span><span class="text-base font-medium text-white">粤语</span></div>
+                <span class="text-sm text-brandGreen font-display font-bold"><span class="zh">母语</span><span class="en">Native</span></span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center"><span class="lang-dot fluent"></span><span class="text-base font-medium text-white">普通话</span></div>
+                <span class="text-sm text-brandCyan font-display font-bold"><span class="zh">流利</span><span class="en">Fluent</span></span>
+              </div>
+              <div class="flex items-center justify-between">
+                <div class="flex items-center"><span class="lang-dot fluent"></span><span class="text-base font-medium text-white">English</span></div>
+                <span class="text-sm text-brandCyan font-display font-bold"><span class="zh">流利</span><span class="en">Fluent</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. 运动 -->
+          <div class="bg-chemDark/40 border border-white/5 rounded-xl p-5">
+            <div class="flex items-center gap-3 mb-4">
+              <i class="fa-solid fa-medal text-brandGold text-2xl"></i>
+              <h3 class="text-lg font-bold text-white">▸ <span class="zh">运动能力</span><span class="en">Sports</span></h3>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3">
+                <div class="badge-icon w-12 h-12 text-xl"><i class="fa-solid fa-handball text-brandGold"></i></div>
+                <div>
+                  <p class="text-base font-medium text-white"><span class="zh">手球</span><span class="en">Handball</span></p>
+                  <p class="text-sm text-slate-400"><span class="zh">2023/2024 季军 · 2024/2025 亚军</span><span class="en">2023/24 Bronze · 2024/25 Silver</span></p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="badge-icon w-12 h-12 text-xl"><i class="fa-solid fa-dance text-brandCyan"></i></div>
+                <div>
+                  <p class="text-base font-medium text-white"><span class="zh">街舞</span><span class="en">Hip-Hop Dance</span></p>
+                  <p class="text-sm text-slate-400">Dance World Cup Asia <span class="zh">冠军</span><span class="en">Champion</span> (2020)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. 志愿者 -->
+          <div class="bg-chemDark/40 border border-white/5 rounded-xl p-5">
+            <div class="flex items-center gap-3 mb-4">
+              <i class="fa-solid fa-heart text-red-400 text-2xl"></i>
+              <h3 class="text-lg font-bold text-white">▸ <span class="zh">志愿服务</span><span class="en">Volunteering</span></h3>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3">
+                <div class="badge-icon w-12 h-12 text-xl"><i class="fa-solid fa-paw text-brandGreen"></i></div>
+                <div>
+                  <p class="text-base font-medium text-white"><span class="zh">大熊猫保护</span><span class="en">Panda Conservation</span></p>
+                  <p class="text-sm text-slate-400"><span class="zh">饲养员志愿者 · 2023.08</span><span class="en">Keeper Volunteer · Aug 2023</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. 数字技能 -->
+          <div class="bg-chemDark/40 border border-white/5 rounded-xl p-5">
+            <div class="flex items-center gap-3 mb-4">
+              <i class="fa-solid fa-laptop text-brandSilver text-2xl"></i>
+              <h3 class="text-lg font-bold text-white">▸ <span class="zh">数字技能</span><span class="en">Digital Skills</span></h3>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3">
+                <div class="badge-icon w-12 h-12 text-xl"><i class="fa-solid fa-code text-brandCyan"></i></div>
+                <div>
+                  <p class="text-base font-medium text-white"><span class="zh">网站制作</span><span class="en">Web Development</span></p>
+                  <p class="text-sm text-slate-400">HTML / CSS / <span class="zh">基础前端</span><span class="en">Frontend Basics</span></p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="badge-icon w-12 h-12 text-xl"><i class="fa-solid fa-video text-brandGold"></i></div>
+                <div>
+                  <p class="text-base font-medium text-white"><span class="zh">视频制作</span><span class="en">Video Production</span></p>
+                  <p class="text-sm text-slate-400"><span class="zh">拍摄 · 剪辑 · 内容创作</span><span class="en">Filming · Editing · Content</span></p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="badge-icon w-12 h-12 text-xl"><i class="fa-solid fa-presentation text-brandGreen"></i></div>
+                <div>
+                  <p class="text-base font-medium text-white"><span class="zh">演示文稿</span><span class="en">Presentations</span></p>
+                  <p class="text-sm text-slate-400"><span class="zh">设计 · 排版 · 学术汇报</span><span class="en">Design · Layout · Academic</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. 实验与技术技能 -->
+          <div class="bg-chemDark/40 border border-white/5 rounded-xl p-5 md:col-span-2 lg:col-span-2">
+            <div class="flex items-center gap-3 mb-4">
+              <i class="fa-solid fa-microscope text-brandGreen text-2xl"></i>
+              <h3 class="text-lg font-bold text-white">▸ <span class="zh">实验与技术技能</span><span class="en">Lab & Technical Skills</span> <span class="text-sm text-slate-400 font-normal">· <span class="zh">学习探索中</span><span class="en">Learning in Progress</span></span></h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <div class="flex justify-between text-sm text-slate-300 mb-1"><span><span class="zh">基础化学实验操作</span><span class="en">Basic Chemistry Lab</span></span><span class="text-brandGreen font-display"><span class="zh">学习积累中</span><span class="en">Building</span></span></div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill" style="width:50%; background: linear-gradient(90deg, #00E676, #00E5FF);"></div>
+                </div>
+                <p class="text-xs text-slate-500 mt-1"><span class="zh">滴定、过滤、基本仪器使用</span><span class="en">Titration, Filtration, Basic Instruments</span></p>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm text-slate-300 mb-1"><span><span class="zh">化工原理认知</span><span class="en">Chem. Engineering Fundamentals</span></span><span class="text-brandCyan font-display"><span class="zh">学习积累中</span><span class="en">Building</span></span></div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill" style="width:45%; background: linear-gradient(90deg, #00E5FF, #00E676);"></div>
+                </div>
+                <p class="text-xs text-slate-500 mt-1"><span class="zh">热力学、传递过程初步了解</span><span class="en">Thermodynamics, Transport Phenomena</span></p>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm text-slate-300 mb-1"><span><span class="zh">数据分析</span><span class="en">Data Analysis</span> (Excel)</span><span class="text-brandSilver font-display"><span class="zh">基础掌握</span><span class="en">Basic</span></span></div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill" style="width:60%; background: linear-gradient(90deg, #c0c8d8, #00E5FF);"></div>
+                </div>
+                <p class="text-xs text-slate-500 mt-1"><span class="zh">数据整理、图表制作</span><span class="en">Data Organization, Charting</span></p>
+              </div>
+              <div>
+                <div class="flex justify-between text-sm text-slate-300 mb-1"><span><span class="zh">绿色化学理念</span><span class="en">Green Chemistry</span></span><span class="text-brandGreen font-display"><span class="zh">学习积累中</span><span class="en">Building</span></span></div>
+                <div class="skill-bar">
+                  <div class="skill-bar-fill" style="width:55%"></div>
+                </div>
+                <p class="text-xs text-slate-500 mt-1"><span class="zh">可持续工艺、环保意识</span><span class="en">Sustainable Processes, Eco-Awareness</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 p-4 bg-brandGreen/5 border border-brandGreen/20 rounded-xl">
+          <p class="text-sm text-slate-300 leading-relaxed"><span class="text-brandGreen font-bold">▸ <span class="zh">技能总结</span><span class="en">Summary</span>：</span><span class="zh">我具备</span><span class="en">I possess </span><strong class="text-white"><span class="zh">三语沟通能力</span><span class="en">trilingual communication</span></strong><span class="zh">、</span><span class="en">, </span><strong class="text-white"><span class="zh">体育竞技精神</span><span class="en">sportsmanship</span></strong><span class="zh">、</span><span class="en">, </span><strong class="text-white"><span class="zh">志愿服务意识</span><span class="en">volunteer spirit</span></strong><span class="zh">、</span><span class="en">, </span><strong class="text-white"><span class="zh">数字工具运用能力</span><span class="en">digital proficiency</span></strong><span class="zh">，以及</span><span class="en">, and </span><strong class="text-white"><span class="zh">化学实验基础</span><span class="en">basic chemistry lab skills</span></strong><span class="zh">。这些多元技能构成了我全面发展的基础，也为未来在化学工程领域的学习和研究提供了有力支撑。</span><span class="en">. These diverse skills form the foundation of my well-rounded development and provide strong support for my future studies and research in chemical engineering.</span></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PAGE 7: CONTACT 联系 -->
+    <!-- ========================================================= -->
+    <div id="page-contact" class="page">
+      <section class="bg-chemCard border border-white/5 rounded-2xl p-8">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+          <div>
+            <span class="section-label">▸ <span class="zh">连接 · 协作</span><span class="en">Connect · Collaborate</span></span>
+            <h2 class="text-3xl font-bold text-white mt-1"><span class="zh">联系我</span><span class="en">Contact Me</span></h2>
+            <p class="text-base text-slate-400 mt-2 max-w-xl"><span class="zh">我乐于交流学术想法、研究合作或任何与化学工程相关的话题。</span><span class="en">I'm happy to discuss academic ideas, research collaborations, or any topics related to chemical engineering.</span></p>
+          </div>
+          <div class="flex flex-col gap-3 w-full md:w-auto">
+            <a href="mailto:benson190509@gmail.com" class="contact-card flex items-center gap-4 text-base text-slate-300 hover:text-brandGreen transition-colors contact-icon">
+              <i class="fa-solid fa-envelope text-brandGreen text-xl w-8 text-center"></i><span>benson190509@gmail.com</span>
+            </a>
+            <a href="tel:+85363232405" class="contact-card flex items-center gap-4 text-base text-slate-300 hover:text-brandGreen transition-colors contact-icon">
+              <i class="fa-solid fa-phone text-brandCyan text-xl w-8 text-center"></i><span>(853) 63232405</span>
+            </a>
+            <a href="https://instagram.com/bens.on1600" target="_blank" class="contact-card flex items-center gap-4 text-base text-slate-300 hover:text-brandGreen transition-colors contact-icon">
+              <i class="fa-brands fa-instagram text-pink-400 text-xl w-8 text-center"></i><span>@bens.on1600</span>
+            </a>
+          </div>
+        </div>
+        <div class="mt-6 pt-5 border-t border-white/5 flex flex-wrap justify-between items-center text-sm text-slate-500 font-display">
+          <span>© 2026 Loi Ka Pan</span>
+          <span class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-brandGreen/60"></i> <span class="zh">澳门 · 广州</span><span class="en">Macau · Guangzhou</span></span>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ===== Lightbox ===== -->
+  <div id="lightbox" class="fixed inset-0 bg-chemDark/95 hidden flex-col items-center justify-center p-4 backdrop-blur-md" onclick="closeLightbox()">
+    <button class="absolute top-6 right-6 text-slate-400 hover:text-white text-3xl" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="max-w-3xl w-full flex flex-col gap-4" onclick="event.stopPropagation()">
+      <div class="bg-chemCard p-2 rounded-xl border border-white/10 shadow-2xl"><img id="lightbox-img" src="" alt="凭证大图" class="w-full h-auto max-h-[70vh] object-contain rounded-lg" /></div>
+      <div class="p-5 bg-chemCard rounded-xl border border-white/5">
+        <h3 id="lightbox-title" class="font-display font-black text-xl text-brandGreen tracking-wide uppercase"></h3>
+        <p id="lightbox-desc" class="text-slate-300 text-base mt-2 leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== JS: 分页 + Lightbox + 语言切换 ===== -->
+  <script>
+    // ===== 分页切换 =====
+    const navLinks = document.querySelectorAll('.nav-link');
+    const pageMap = {
+      'page-profile': document.getElementById('page-profile'),
+      'page-intro': document.getElementById('page-intro'),
+      'page-plan': document.getElementById('page-plan'),
+      'page-credentials': document.getElementById('page-credentials'),
+      'page-videos': document.getElementById('page-videos'),
+      'page-skills': document.getElementById('page-skills'),
+      'page-contact': document.getElementById('page-contact')
+    };
+    navLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        navLinks.forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+        Object.values(pageMap).forEach(p => p.classList.remove('active'));
+        const target = this.dataset.page;
+        if (pageMap[target]) pageMap[target].classList.add('active');
+      });
+    });
+    // ===== Lightbox =====
+    function openLightbox(imgSrc, title, desc) {
+      document.getElementById('lightbox-img').src = imgSrc;
+      document.getElementById('lightbox-title').innerText = title;
+      document.getElementById('lightbox-desc').innerText = desc;
+      document.getElementById('lightbox').classList.replace('hidden', 'flex');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.replace('flex', 'hidden');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+    // ===== 语言切换 =====
+    const langBtns = document.querySelectorAll('.lang-btn');
+    const app = document.getElementById('app');
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', function() {
+        langBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        const lang = this.dataset.lang;
+        if (lang === 'en') {
+          app.classList.add('lang-en');
+        } else {
+          app.classList.remove('lang-en');
+        }
+      });
+    });
+  </script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
